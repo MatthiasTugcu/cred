@@ -16,7 +16,7 @@ export const getFollowers = cache(async (userId: string): Promise<string[]> => {
     .from('follows')
     .select('follower_id')
     .eq('following_id', userId)
-  return (data ?? []).map((r) => r.follower_id)
+  return (data ?? []).map((r: { follower_id: string }) => r.follower_id)
 })
 
 export const getFollowing = cache(async (userId: string): Promise<string[]> => {
@@ -24,7 +24,7 @@ export const getFollowing = cache(async (userId: string): Promise<string[]> => {
     .from('follows')
     .select('following_id')
     .eq('follower_id', userId)
-  return (data ?? []).map((r) => r.following_id)
+  return (data ?? []).map((r: { following_id: string }) => r.following_id)
 })
 
 export async function followUser(followerId: string, followingId: string): Promise<void> {
