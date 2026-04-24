@@ -39,7 +39,7 @@ export const getFeed = cache(async (
     .select('following_id')
     .eq('follower_id', userId)
 
-  const followingIds = (follows ?? []).map((f) => f.following_id)
+  const followingIds = (follows ?? []).map((f: { following_id: string }) => f.following_id)
   if (followingIds.length === 0) return []
 
   let query = supabase

@@ -98,7 +98,7 @@ export async function dailyReset(): Promise<void> {
 
   if (error) throw error
 
-  const transactions = (users ?? []).map((u) => ({
+  const transactions = (users ?? []).map((u: { id: string }) => ({
     sender_id: null,
     receiver_id: u.id,
     amount: 100,

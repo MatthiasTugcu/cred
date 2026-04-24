@@ -1,63 +1,89 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#080808]">
+
+      {/* grain */}
+      <div className="grain pointer-events-none fixed inset-0" />
+
+      {/* ambient glow */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 55% at 50% 48%, rgba(212,168,83,0.07) 0%, transparent 70%)",
+        }}
+      />
+
+      <main className="relative z-10 flex flex-col items-center px-6 text-center">
+
+        {/* decorative rule */}
+        <div className="animate-fade-up mb-10 flex items-center gap-5 opacity-0" style={{ animationDelay: "0ms" }}>
+          <span className="block h-px w-16 bg-[#d4a853] opacity-30" />
+          <span className="font-display text-[0.65rem] uppercase tracking-[0.35em] text-[#d4a853] opacity-50">
+            est. 2026
+          </span>
+          <span className="block h-px w-16 bg-[#d4a853] opacity-30" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        {/* title */}
+        <h1
+          className="animate-fade-up font-display select-none text-[clamp(5.5rem,22vw,15rem)] font-light leading-none tracking-[-0.025em] text-[#f0ebe0] opacity-0"
+          style={{ animationDelay: "80ms" }}
+        >
+          cred<span className="text-[#d4a853]">.</span>
+        </h1>
+
+        {/* tagline */}
+        <p
+          className="animate-fade-up mt-6 font-display text-[clamp(0.85rem,2vw,1.1rem)] font-light italic tracking-[0.2em] text-[#4a4642] opacity-0"
+          style={{ animationDelay: "200ms" }}
+        >
+          earn it. spend it. flex it.
+        </p>
+
+        {/* description */}
+        <p
+          className="animate-fade-up mt-5 max-w-[26rem] font-display text-[clamp(0.9rem,1.8vw,1.05rem)] font-light leading-relaxed text-[#2e2b28] opacity-0"
+          style={{ animationDelay: "300ms" }}
+        >
+          A social platform where reputation is currency.
+          <br />
+          100 credits, every day. Yours to give.
+        </p>
+
+        {/* buttons */}
+        <div
+          className="animate-fade-up mt-12 flex flex-wrap items-center justify-center gap-4 opacity-0"
+          style={{ animationDelay: "420ms" }}
+        >
+          <Link
+            href="/signup"
+            className="font-display group relative h-12 overflow-hidden rounded-none border border-[#d4a853] bg-[#d4a853] px-10 text-[0.85rem] font-medium uppercase tracking-[0.2em] text-[#080808] transition-all duration-300 hover:bg-transparent hover:text-[#d4a853] flex items-center"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Sign up
+          </Link>
+          <Link
+            href="/login"
+            className="font-display h-12 rounded-none border border-[#d4a853] border-opacity-25 px-10 text-[0.85rem] font-light uppercase tracking-[0.2em] text-[#d4a853] text-opacity-50 transition-all duration-300 hover:border-opacity-100 hover:text-opacity-100 flex items-center"
+            style={{ borderColor: "rgba(212,168,83,0.25)", color: "rgba(212,168,83,0.5)" }}
+            onMouseEnter={undefined}
           >
-            Documentation
-          </a>
+            Log in
+          </Link>
+        </div>
+
+        {/* bottom rule */}
+        <div
+          className="animate-fade-up mt-16 flex items-center gap-5 opacity-0"
+          style={{ animationDelay: "540ms" }}
+        >
+          <span className="block h-px w-16 bg-[#d4a853] opacity-20" />
+          <span className="font-display text-[0.6rem] uppercase tracking-[0.3em] text-[#2a2724]">
+            reputation is everything
+          </span>
+          <span className="block h-px w-16 bg-[#d4a853] opacity-20" />
         </div>
       </main>
     </div>
