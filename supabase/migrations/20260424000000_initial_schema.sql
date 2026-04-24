@@ -5,9 +5,11 @@ CREATE TABLE users (
   display_name    text,
   avatar_url      text,
   bio             text,
-  credit_balance  int NOT NULL DEFAULT 100 CHECK (credit_balance >= 0),
-  lifetime_earned int NOT NULL DEFAULT 0   CHECK (lifetime_earned >= 0),
-  created_at      timestamptz NOT NULL DEFAULT now()
+  email               text UNIQUE NOT NULL,
+  credit_balance      int NOT NULL DEFAULT 100 CHECK (credit_balance >= 0),
+  lifetime_earned     int NOT NULL DEFAULT 0   CHECK (lifetime_earned >= 0),
+  last_credit_refresh timestamptz NOT NULL DEFAULT now(),
+  created_at          timestamptz NOT NULL DEFAULT now()
 );
 
 -- Social graph
@@ -34,6 +36,7 @@ CREATE TABLE conversations (
   participant_a uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   participant_b uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   created_at    timestamptz NOT NULL DEFAULT now(),
+  updated_at    timestamptz NOT NULL DEFAULT now(),
   UNIQUE (LEAST(participant_a::text, participant_b::text), GREATEST(participant_a::text, participant_b::text))
 );
 
@@ -66,6 +69,19 @@ CREATE TABLE credit_transactions (
     (type = 'daily_reset' AND post_id    IS NULL     AND message_id IS NULL)
   )
 );
+
+-- Keep conversations.updated_at current when new messages arrive
+CREATE OR REPLACE FUNCTION touch_conversation()
+RETURNS TRIGGER AS $$
+BEGIN
+  UPDATE conversations SET updated_at = now() WHERE id = NEW.conversation_id;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER messages_touch_conversation
+AFTER INSERT ON messages
+FOR EACH ROW EXECUTE FUNCTION touch_conversation();
 
 -- Indexes
 CREATE INDEX ON posts(author_id, created_at DESC);
