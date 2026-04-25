@@ -27,6 +27,10 @@ export interface Post {
   created_at: string
 }
 
+export interface PostWithAuthor extends Post {
+  author: Pick<User, 'id' | 'username' | 'display_name' | 'avatar_url' | 'lifetime_earned'>
+}
+
 export interface Conversation {
   id: string
   participant_a: string
